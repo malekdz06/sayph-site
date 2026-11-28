@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bazizchams.github.io/sayph-site/sitemap.xml
