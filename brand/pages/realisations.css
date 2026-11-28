@@ -1,0 +1,126 @@
+/* Réalisations : la liste des projets et les pages projet (realisations/<projet>/).
+   Captures réelles des projets, posées sur le fond carbone de la marque. */
+
+/* ---------------------------------------------------------------- en-tête en deux colonnes */
+.rz-head .wrap { justify-content: center; }
+.rz-head__grid { align-items: center; row-gap: var(--s-7); }
+.rz-head h1 { max-width: 14ch; }
+.rz-head .hero__lead { max-width: 52ch; margin-top: var(--s-5); color: var(--muted); }
+.rz-head .btn-row { margin-top: var(--s-6); }
+.rz-types { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); padding: 0; list-style: none; }
+.rz-type { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-3); border: 1px solid var(--line-strong, rgb(0 0 0 / .18)); border-radius: 999px; font-size: var(--t-small); font-weight: 600; color: var(--ink); background: transparent; }
+.rz-sub { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-3); }
+
+/* ---------------------------------------------------------------- la scène carbone */
+.rz-stage { position: relative; background: var(--sy-carbon); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 40px); overflow: clip; isolation: isolate; }
+.rz-stage::before { content: ""; position: absolute; inset: auto -20% -60% 30%; height: 90%; z-index: -1; background: radial-gradient(closest-side, rgb(255 138 31 / .22), transparent); pointer-events: none; }
+.rz-stage__tag { position: absolute; top: 16px; left: 16px; z-index: 3; }
+.rz-stage--duo { display: grid; grid-template-columns: minmax(0, 1fr) clamp(108px, 22%, 168px); align-items: end; gap: 0; padding-top: 56px; }
+.rz-stage--duo .rz-phone { margin-left: -18%; margin-bottom: -6%; position: relative; z-index: 2; }
+.rz-stage--phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(12px, 2vw, 24px); padding-top: 56px; padding-bottom: 0; }
+.rz-stage--phones .rz-phone { width: min(30%, 210px); }
+.rz-stage--phones .rz-phone:nth-child(odd) { margin-top: 28px; }
+
+/* une capture d'ordinateur : une barre de fenêtre et l'image */
+.rz-shot { background: #1a1614; border-radius: 12px; overflow: clip; box-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 18px 40px -16px rgb(0 0 0 / .7); border: 1px solid #3a302b; }
+.rz-shot__bar { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; color: #c9ced6; font-size: 13px; font-weight: 500; border-bottom: 1px solid #3a302b; white-space: nowrap; overflow: hidden; }
+.rz-shot__bar > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.rz-dots { display: flex; gap: 5px; }
+.rz-dots i { width: 8px; height: 8px; border-radius: 99px; background: #3a302b; }
+.rz-shot img { display: block; width: 100%; height: auto; }
+/* une capture de téléphone : un cadre carbone arrondi */
+.rz-phone { background: #0c0a09; border: 6px solid #241e1b; border-radius: 28px; overflow: clip; box-shadow: 0 0 0 1px #3a302b, 0 24px 48px -20px rgb(0 0 0 / .8); }
+.rz-phone img { display: block; width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- page Réalisations : héros */
+.rz-collage { aspect-ratio: 5 / 4; display: grid; align-items: center; padding-top: 56px; }
+.rz-collage .rz-shot { width: 88%; }
+.rz-collage .rz-phone { position: absolute; right: 6%; bottom: -14%; width: 26%; z-index: 2; }
+
+/* ---------------------------------------------------------------- page Réalisations : la grille */
+.rz-list__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-6); }
+.rz-filter { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.rz-filter button { min-height: 44px; padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line-strong, rgb(0 0 0 / .18)); background: transparent; color: var(--ink); font: 600 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 120ms var(--ease); }
+.rz-filter button:hover { border-color: var(--ink); }
+.rz-filter button:active { transform: scale(.97); }
+.rz-filter button[aria-pressed="true"] { background: var(--sy-carbon); border-color: var(--sy-carbon); color: #fbf4ea; }
+.rz-count { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-3); }
+.rz-grid { row-gap: var(--s-6); }
+.rz-grid .rz-tile { --tile-ratio: 16 / 9; }
+.rz-grid > [hidden] { display: none; }
+.rz-tile { --tile-ratio: 16 / 10; text-decoration: none; }
+.rz-tile .tile__media { background: var(--sy-carbon); isolation: isolate; }
+.rz-tile .tile__media::before { content: ""; position: absolute; inset: 30% -10% -40% 20%; z-index: -1; background: radial-gradient(closest-side, rgb(255 138 31 / .2), transparent); }
+.rz-tile .tile__media > img { position: absolute; left: 9%; top: 11%; width: 91%; height: auto; object-fit: initial; border-radius: 10px 0 0 0; box-shadow: 0 0 0 1px #3a302b, 0 18px 40px -12px rgb(0 0 0 / .8); transform-origin: 0 0; }
+.rz-tile .tile__media.is-phones { display: flex; justify-content: center; gap: 4%; }
+.rz-tile .tile__media.is-phones > img { position: relative; left: auto; top: 12%; width: 27%; height: auto; border-radius: 18px; border: 4px solid #241e1b; transform-origin: 50% 0; align-self: flex-start; }
+.rz-tile .tile__media.is-phones > img:nth-child(2) { top: 20%; }
+.rz-tile .tile__head { align-items: center; }
+.rz-tile .tile__head h3 { color: var(--ink); }
+.rz-tile .tile__head .rz-types { margin: 0; justify-content: flex-end; }
+.rz-tile > p { color: var(--muted); max-width: 54ch; }
+.rz-tile__more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #b02e0c; font-size: var(--t-small); }
+.rz-tile:hover .rz-tile__more .m-arrow { transform: translateX(3px); }
+.rz-tile__more .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform var(--dur) var(--ease); }
+/* Hirfa : pas encore de captures, son nom en arabe tient la place */
+.rz-soon { display: grid; place-items: center; align-content: center; gap: var(--s-3); color: #fbf4ea; text-align: center; padding: var(--s-6); }
+.rz-soon__ar { font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", "Geeza Pro", serif; font-size: clamp(64px, 9vw, 132px); line-height: 1.1; color: #ff8a1f; }
+.rz-soon__fr { font-size: var(--t-small); color: #c9ced6; }
+.rz-tile--wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter); align-items: start; }
+.rz-tile--wide .tile__media { --tile-ratio: 16 / 8; grid-row: 1 / span 3; }
+.rz-tile--wide .rz-soon__ar { font-size: clamp(56px, 6vw, 96px); }
+.rz-tile--wide .tile__head { padding-top: var(--s-2); }
+.rz-note { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-6); }
+
+/* ---------------------------------------------------------------- page projet */
+.rz-split { align-items: start; row-gap: var(--s-7); }
+.rz-split h2 { max-width: 16ch; }
+.rz-prose { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+.rz-prose h3 { font: 600 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.rz-prose p { color: var(--ink); max-width: 56ch; margin-top: var(--s-2); }
+.rz-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.rz-facts dt { font-size: var(--t-small); color: var(--muted); }
+.rz-facts dd { margin: 4px 0 0; font-weight: 600; }
+.rz-features { counter-reset: f; margin-top: var(--s-6); padding: 0; list-style: none; }
+.rz-features > li { grid-template-columns: 40px minmax(0, 1fr); padding-block: var(--s-3); }
+.rz-features > li::before { counter-increment: f; content: counter(f, decimal-leading-zero); grid-row: 1 / span 2; font: 600 var(--t-small)/1.6 var(--font-text); color: #b02e0c; font-variant-numeric: tabular-nums; }
+.rz-features .rows__name { grid-column: 2; }
+.rz-features > li > p { grid-column: 2; color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.rz-side { display: grid; gap: var(--s-6); align-content: start; }
+.rz-techs h3, .rz-aside h3 { font: 600 var(--t-body)/1.3 var(--font-text); margin-bottom: var(--s-3); }
+.rz-techs ul { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; list-style: none; }
+.rz-techs li { padding: 6px 12px; border-radius: 999px; background: var(--p-bg); border: 1px solid var(--line); font-size: var(--t-small); font-weight: 500; }
+.rz-aside p { color: var(--muted); font-size: var(--t-small); line-height: 1.55; max-width: 56ch; }
+.rz-crafts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding: 0; list-style: none; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.03em; }
+.rz-crafts li:nth-child(3n+2) { font-family: "Instrument Serif", Georgia, serif; font-style: italic; color: var(--p-accent); letter-spacing: 0; }
+.rz-gallery { align-items: start; }
+.rz-gallery .rz-phone { max-width: 220px; }
+.rz-next__grid { align-items: center; row-gap: var(--s-7); }
+.rz-next .btn-row { margin-top: var(--s-6); }
+.rz-next p.rz-next__lead { color: var(--muted); margin-top: var(--s-4); max-width: 44ch; }
+
+/* ---------------------------------------------------------------- tablette et téléphone */
+@media (max-width: 1023px) {
+  .rz-collage { aspect-ratio: auto; }
+  .rz-collage .rz-phone { bottom: 6%; }
+}
+@media (max-width: 639px) {
+  .rz-stage { padding: 16px; padding-top: 52px; }
+  .rz-stage--duo { grid-template-columns: minmax(0, 1fr) 30%; }
+  .rz-stage--phones .rz-phone { width: 44%; }
+  .rz-stage--phones .rz-phone:nth-child(3) { display: none; }
+  .rz-stage--phones .rz-phone:nth-child(odd) { margin-top: 0; }
+  .rz-stage--phones .rz-phone:nth-child(2) { margin-top: 24px; }
+  .rz-collage .rz-phone { right: 4%; bottom: 8%; width: 28%; }
+  .rz-collage .rz-shot { width: 92%; }
+  .rz-filter { gap: 6px; }
+  .rz-filter button { padding: 0 14px; }
+  .rz-tile .tile__head { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+  .rz-tile .tile__head .rz-types { justify-content: flex-start; }
+  .rz-tile--wide { grid-template-columns: minmax(0, 1fr); }
+  .rz-tile--wide .tile__media { --tile-ratio: 16 / 10; grid-row: auto; }
+  .rz-facts { grid-template-columns: minmax(0, 1fr); }
+  .rz-gallery .rz-phone { max-width: 180px; }
+  .rz-shot__bar { height: 26px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .rz-filter button, .rz-tile__more .m-arrow { transition: none; } }

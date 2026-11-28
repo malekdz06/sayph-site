@@ -1,0 +1,49 @@
+/* Studio : qui est Sayph, le nom, la façon de travailler, les principes, la méthode. */
+
+/* en-tête : le titre à gauche, l'accroche à droite, les trois offres en bas de l'écran */
+.st-head .wrap { justify-content: space-between; }
+.st-head__grid { align-items: end; row-gap: var(--s-6); }
+.st-head h1 { max-width: 13ch; font-size: clamp(42px, 4.6vw + 14px, 84px); line-height: 1; letter-spacing: var(--display-tracking-xl, -0.045em); }
+.st-head .hero__lead { color: var(--muted); max-width: 44ch; }
+.st-head .btn-row { margin-top: var(--s-5); }
+.st-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-8); padding: 0; list-style: none; }
+.st-offers a { display: grid; gap: 6px; padding-top: var(--s-4); border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; min-height: 44px; }
+.st-offers span { font-size: var(--t-h3); font-weight: 500; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 10px; }
+.st-offers span::after { content: ""; width: 10px; height: 10px; border-top: 1.6px solid currentColor; border-right: 1.6px solid currentColor; transform: rotate(45deg); transition: transform var(--dur) var(--ease); }
+.st-offers small { color: var(--muted); font-size: var(--t-small); }
+.st-offers a:hover span { color: var(--p-accent); }
+.st-offers a:hover span::after { transform: translateX(4px) rotate(45deg); }
+
+/* le nom : l'instant du studio, les lettres s'assemblent sur le carbone */
+.st-name .wrap { justify-content: center; }
+.st-name .mo-la__type { color: #fbf4ea; max-width: 12ch; }
+.st-name .mo-la__sub { color: #c9ced6; }
+.st-name .mo-la__sub em { font-family: "Instrument Serif", Georgia, serif; font-size: 1.15em; color: #ff8a1f; }
+
+/* façon de travailler et méthode : le titre à gauche, les lignes à droite */
+.st-split { align-items: start; row-gap: var(--s-7); }
+.st-split h2 { max-width: 14ch; }
+.st-lead { color: var(--muted); font-size: var(--t-lead); line-height: 1.5; margin-top: var(--s-5); max-width: 40ch; }
+.st-split .btn-row { margin-top: var(--s-6); }
+.st-rows .rows__name, .st-steps .rows__name { font-size: 22px; letter-spacing: -0.015em; }
+.st-rows > li > p, .st-steps > li > p { color: var(--muted); margin-top: 4px; }
+.st-rows > li, .st-steps > li { padding-block: var(--s-5); }
+.st-rows > li:first-child, .st-steps > li:first-child { padding-top: 0; }
+.st-steps { counter-reset: st; }
+.st-steps > li { grid-template-columns: 48px minmax(0, 1fr); }
+.st-steps > li::before { counter-increment: st; content: counter(st); grid-row: 1 / span 2; font: 400 22px/1.3 "Instrument Serif", Georgia, serif; font-style: italic; color: #b02e0c; }
+.st-steps .rows__name, .st-steps > li > p { grid-column: 2; }
+
+/* principes : trois colonnes ouvertes, un filet au-dessus */
+.st-principles > div { padding-top: var(--s-5); border-top: 1px solid var(--ink); }
+.st-principles h3 { font: 500 var(--t-h3)/1.2 var(--font-text); letter-spacing: -0.02em; }
+.st-principles p { color: var(--muted); margin-top: var(--s-4); max-width: 36ch; }
+
+@media (max-width: 1023px) {
+  .st-offers { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .st-principles { row-gap: var(--s-6); }
+  .st-rows .rows__name, .st-steps .rows__name { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-offers span::after { transition: none; } }
