@@ -1,0 +1,70 @@
+/* Sayph : charte partagée par toutes les pages.
+   Couleurs : crème #fbf4ea, carbone #0c0a09, rouge forge #d93a12, braise #ff8a1f.
+   Polices : Manrope (texte), Syne 700 (logo), Instrument Serif italique (mot d'accent). */
+:root {
+  --p-bg: #fbf4ea; --p-surface: #f3e7d6; --p-ink: #0c0a09; --p-muted: #5b524b;
+  --p-accent: #d93a12; --p-accent-ink: #ffffff; --p-action: #d93a12; --p-action-ink: #ffffff;
+  --p-inv-bg: #0c0a09; --p-inv-surface: #191615; --p-inv-ink: #fbf4ea; --p-inv-muted: #95908a;
+  --p-inv-accent: #d93a12; --p-inv-accent-ink: #ffffff; --p-inv-action: #d93a12; --p-inv-action-ink: #ffffff;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+  --sy-carbon: #0c0a09; --sy-carbon-2: #1a1614; --sy-carbon-3: #241e1b; --sy-line-dark: #3a302b;
+  --sy-ember: #ff8a1f; --sy-gold: #ffd166; --sy-ash: #c9ced6;
+}
+/* la marque Sayph : son symbole et son nom en Syne, l'accent en Instrument Serif */
+.brand-logo { display: inline-flex; align-items: center; gap: 10px; font-family: "Syne", var(--font-display); font-weight: 700; letter-spacing: 0.18em; }
+.brand-logo img { width: 18px; height: 27px; }
+.accent-word { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--p-accent); }
+.ground-inverse .accent-word { color: #ff8a1f; }
+/* le visuel du héros : la démo d'agent sur le fond carbone de la marque */
+.hero__media.sy-stage { background: #0c0a09; display: grid; place-items: center; padding: 40px; }
+.sy-stage .ui-chat { width: min(100%, 420px); }
+/* les trois démos des offres */
+#offres .panel { --p-h: 280px; background: #0c0a09; }
+.sy-mini { position: absolute; inset: 24px; border-radius: 14px; background: #1a1614; color: #fbf4ea; font: 500 14px/1.35 var(--font-text); padding: 16px; overflow: hidden; }
+.sy-mini__head { color: #c9ced6; font-size: 13px; padding-bottom: 10px; border-bottom: 1px solid #3a302b; margin-bottom: 12px; }
+.sy-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.sy-kpi { background: #241e1b; border-radius: 10px; padding: 10px; }
+.sy-kpi b { display: block; color: #ffd166; font-size: 22px; line-height: 1; }
+.sy-kpi span { color: #c9ced6; font-size: 12px; }
+.sy-row { display: flex; justify-content: space-between; align-items: center; background: #241e1b; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+.sy-pill { background: #ff8a1f; color: #0c0a09; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.sy-pill--muted { background: #3a302b; color: #c9ced6; }
+.sy-site { background: #fbf4ea; color: #0c0a09; }
+.sy-site .sy-mini__head { color: #5b524b; border-color: #e5d9c7; }
+.sy-site__h { font-weight: 800; font-size: 20px; margin-bottom: 12px; }
+.sy-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sy-card i { display: block; height: 64px; border-radius: 8px; background: #e2d4c1; margin-bottom: 6px; }
+.sy-card:nth-child(2) i { background: #d9c3a8; } .sy-card:nth-child(3) i { background: #cdb79c; }
+.sy-card b { color: #d93a12; font-size: 13px; }
+.sy-bubble { max-width: 85%; border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.sy-bubble--me { background: #241e1b; }
+.sy-bubble--bot { background: #ff8a1f; color: #0c0a09; margin-left: auto; }
+/* le contact : la conversation Instagram à droite du formulaire */
+#devis .sy-stage { background: #0c0a09; border-radius: var(--r-lg); padding: 32px; min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+#devis .sy-dm { background: #1a1614; color: #fbf4ea; border-radius: 18px; padding: 20px; font: 500 15px/1.4 var(--font-text); }
+#devis .sy-dm__head { color: #c9ced6; font-size: 14px; margin-bottom: 14px; }
+.mo-wh__text { max-width: 22ch; }
+.rows .rows__name small { display: block; font-size: 16px; line-height: 24px; color: var(--muted); margin-top: 4px; }
+#devis .field:has(textarea) { grid-column: 1 / -1; }
+#devis .sy-stage { min-height: 560px; } #devis .sy-dm { min-height: 400px; }
+#methode .sy-dg { --p-h: 560px; min-height: 560px; }
+#methode .rows__name { font-size: 20px; }
+#devis .sy-dm .sy-bubble--me { background: #241e1b; }
+@media (max-width: 639px) { .nav .brand-logo { letter-spacing: 0.04em; gap: 6px; font-size: 15px; } .sy-dg .dg-cap__l { font-size: 12px; } .hero__media .ly-float { display: none; } #methode .sy-dg { --p-h: 420px; min-height: 420px; } .sy-stage .ui-chat__day { display: none; } #devis .sy-stage { min-height: 760px; margin-top: 32px; } #devis .sy-dm { min-height: 560px; } }
+.footer__lede .accent-word { color: inherit; }
+
+/* lien actif de la navigation */
+.nav__link[aria-current="page"] { color: var(--p-accent); }
+/* étiquette « Exemple » sur toute démo */
+.sy-tag { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--sy-carbon); background: var(--sy-ember); border-radius: 999px; padding: 5px 10px; }
+/* en-tête des pages intérieures */
+.sy-pagehead { padding-block: clamp(120px, 16vw, 200px) clamp(48px, 7vw, 96px); }
+.sy-pagehead h1 { max-width: 18ch; }
+.sy-pagehead .hero__lead { max-width: 56ch; margin-top: 24px; }
+.sy-crumb { font-size: 14px; color: var(--p-muted); margin-bottom: 20px; }
+.sy-crumb a { color: inherit; }
